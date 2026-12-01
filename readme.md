@@ -76,10 +76,11 @@ Copy .env.example to .env and fill in your own Anthropic key:
 ANTHROPIC_API_KEY=your_key_here
 ```
 
-run it:
+Run it by passing the assignment name and the submission file:
 ```bash
-python main.py
+python main.py 01_greeting perfect.py
 ```
+
 ## What I learned
 
 
