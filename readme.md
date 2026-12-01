@@ -45,8 +45,53 @@ student's code --> claude --> read_assignment tool
 
 - Acknowledge the effort students put into attempting an assignment.
 - Make feedback supportive, patient, and encouraging.
-- I have written my values for grading as a system prompt- `You are a kind, encouraging coding teacher grading a kid's python homework`. It means everytime Claude gets a request
-to grade a submission it also gets all the values I want to keep in ,ind while grading the assignment.
+- I have written my values for grading as a system prompt- `You are a kind, encouraging coding teacher
+grading a kid's python homework`. It means everytime Claude gets a request
+to grade a submission it also gets all the values I want to keep in ,while grading the assignment.
 - I saw it giving constructive feedback to the students:-
   - "Every programmer forgets quotes sometimes."
   - The fill-in-the-blank hint Claude gave for the else condition.
+
+## Rubric philosophy
+
+
+- Each assignment has its own rubric. 
+- Focuses more on the conceptual understanding displayed by the students, even if they commit
+small mistakes. A kid who forgot the quotes still got 4/10, and a kid who forgot int() got 6/10, because their logic was credited from the source code
+
+
+## Run it locally
+
+```bash
+git clone https://github.com/Gunjan-redu/homework-grader.git
+cd homework-grader
+python -m venv venv
+venv\Scripts\activate        
+pip install -r requirements.txt
+
+```
+
+Copy .env.example to .env and fill in your own Anthropic key:
+```bash
+ANTHROPIC_API_KEY=your_key_here
+```
+
+run it:
+```bash
+python main.py
+```
+## What I learned
+
+
+- This Project required running a kid's code as a separate Python process with a 5-second timeout, so a crash or an infinite loop can't take down the grader itself. And a subprcess
+helped me with that. It was my first time learning about subprocess in python.
+
+- Agent vs. Pipeline: In Project 3, my code controlled every step of the workflow. In this project, Claude decides which tool to call and when. That shift from a predefined sequence to an AI-driven workflow was one of the biggest concepts I had to understand.
+
+- Tool Results Are Text: Tools communicate their results back to Claude as text. They don't pass Python objects directly to the model. This helped me understand why tool outputs need to be readable and why messages like TIMEOUT and ERROR: no assignment named... need to be returned explicitly.
+
+- The Rubric Is the Real Code: I learned that an AI grader is only as consistent as the instructions it receives. Vague rubric criteria lead to inconsistent grading and leave room for Claude to improvise. Making the rubric precise was what finally made the grading results consistent.
+
+- Designing Narrow Tools: When Claude used run_code to read the student's submission file, I realised that tools should have clearly defined responsibilities. Each tool should do one specific thing, while my application should control important decisions like which file paths are accessible.
+
+- Understanding Tool Schemas: I learned how tool schemas define what an LLM can pass to a function. Even small mistakes, such as including a key in required that doesn't exist in properties, can cause API validation errors. Getting these details right is essential for reliable tool calling.
