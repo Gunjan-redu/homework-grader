@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 import anthropic
 from tools import run_code, get_rubric, read_assignment
+import sys
 
 load_dotenv()
 
@@ -97,11 +98,11 @@ def grade(assignment_name: str, submission_path: str) -> str:
 
 
 if __name__ == "__main__":
-    kids = ["empty_input.py", "perfect.py", "no_var.py"]
-    print(grade("03_vote", f"assignments/03_vote/submissions/half_right.py"))
-    '''for kid in kids:
-        print(f"Grading: \n\n{'='*60} {kid} {'='*60}\n")
-        print(grade("02_ask_name", f"assignments/02_ask_name/submissions/{kid}"))
-    '''
 
+    if len(sys.argv) != 3:
+        print("Usage: python main.py <assignment_name> <submission_file>")
+        sys.exit(1)
 
+    assignment_name = sys.argv[1]
+    submission_file = sys.argv[2]
+    print(grade(assignment_name, f"assignments/{assignment_name}/submissions/{submission_file}"))
