@@ -12,7 +12,7 @@ tools =  [
         "input_schema": {
             "type":"object",
             "properties": {
-                "code": {"type": "string", "description": "The Python code to execute"},
+
                 "stdin": {"type": "string", "description": "Inputs needed to execute the code."}
             },
             "required": ["code"]
@@ -79,7 +79,7 @@ def grade(assignment_name: str, submission_path: str) -> str:
         for block in message.content:
             if block.type == "tool_use":
                 if block.name == "run_code":
-                    out = run_code(block.input["code"], block.input.get("stdin", ""))
+                    out = run_code( submission_code , block.input.get("stdin", ""))
                 elif block.name == "read_assignment":
                     out = read_assignment(block.input["assignment_name"])
                 elif block.name == "get_rubric":
