@@ -15,7 +15,7 @@ tools =  [
 
                 "stdin": {"type": "string", "description": "Inputs needed to execute the code."}
             },
-            "required": ["code"]
+            "required": []
         }
     },
     {
