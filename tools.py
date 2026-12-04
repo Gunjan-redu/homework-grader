@@ -1,6 +1,9 @@
 import subprocess
 import sys
+import os
 
+
+safe_env = {"SYSTEMROOT": os.environ["SYSTEMROOT"]} if os.name == "nt" else {}
 
 def run_code(code: str, stdin: str = "") -> str:
     try:
@@ -9,7 +12,9 @@ def run_code(code: str, stdin: str = "") -> str:
             input=stdin,
             capture_output=True,
             text= True,
-            timeout=5)
+            timeout=5,
+            env= safe_env
+        )
 
     except subprocess.TimeoutExpired:
         return "TIMEOUT: code did not finish within 5 seconds (possible infinite loop)"
@@ -42,6 +47,7 @@ if __name__ == "__main__":
         "no_quotes": 'print(Hello Gunjan)',
         "loop": 'while True:\n    pass',
         "asks_name": 'name = input()\nprint("Hello", name)',
+        "peek_env": 'import os\nprint(os.environ)',
     }
     for label, code in tests.items():
         print(f"--- {label}")
