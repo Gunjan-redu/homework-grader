@@ -1,6 +1,6 @@
 # Rubric — Assignment 3 (total: 10)
 
-
+- Program runs without errors ......................... 2
 - Correct use of input() into a variable .............. 1
 - Correct use of the two print() calls ................ 1
 - Correct use of if ................................... 2
