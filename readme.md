@@ -1,5 +1,8 @@
 # Homework Grader
 
+Blog post: [I built an AI grader for my students' homework. Here's what it taught me.](https://dev.to/gunjan-redu/i-built-an-ai-grader-for-my-students-homework-heres-what-it-taught-me-5e1i)
+
+
 An AI agent that grades kids' Python homework, runs their code, reads the assignment and rubric, gives encouraging feedback and applies my personal beliefs and values. I have been a coding teacher for several years now, I have been teaching kids starting from age 6.
 
 In my journey, I have learned being kind, sympathetic and patient with a learner is the best way to teach them. To teach kids you need not have as much subject matter knowledge as much patience and encouragement is required. I encourage all the kids who try writing the code, because it can be quite intimidating for a beginner to write the code (especially because I remember how much time it took for me to learn it, even though I was much older and in college).
